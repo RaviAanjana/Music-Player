@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div id="toggle">
+        <div class="toggle-active"></div>
+        <p class="toggle-text">Dark</p>
+      </div>
+      <h2 class="title">🎵 Music Player</h2>
+
+      <div class="inner-container">
+        <div id="left-Box">
+          <div class="innerBox">
+            <p>Filter by Genre:</p>
+            <select name="dropDown" id="dropDown"></select>
+          </div>
+          <h2 class="filtertext">All Songs</h2>
+          <div class="allsong"></div>
+        </div>
+
+        <div id="music-card-box">
+          <audio src="hshs" controls></audio>
+          <div class="btnprevnext">
+            <button class="prev">⏮️ Prev</button>
+            <button class="next">⏭️ Next</button>
+          </div>
+          <button class="add-to-playlist">➕ Add to Playlist</button>
+        </div>
+        <div id="right-box">
+          <div class="createPlaylistBox">
+            <input type="text" placeholder="Enter playlist name" />
+            <button title="Create-Playlist" class="playlistbtn">
+              Create Playlist
+            </button>
+          </div>
+          <div class="currentlist">
+            <h2>Current PlayList</h2>
+          </div>
+          <div class="allplaylist">
+            <h2>All PlayList</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

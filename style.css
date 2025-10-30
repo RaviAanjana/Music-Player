@@ -1,0 +1,145 @@
+body {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  background-color: beige;
+}
+.inner-container {
+  display: flex;
+  padding: 10px;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.container .title {
+  text-align: center;
+}
+
+#left-Box {
+  background-color: rgb(35, 188, 222);
+  margin-left: 0px;
+  border-radius: 10px;
+  width: 30%;
+  padding-left: 5px;
+}
+#music-card-box {
+  background-color: rgb(35, 188, 222);
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 10px;
+  align-items: center;
+}
+#music-card-box .btnnext {
+  background-color: rgb(162, 45, 245);
+  padding: 10px 25px;
+  margin: 8px;
+  border: none;
+  color: white;
+}
+
+#right-box {
+  background-color: rgb(35, 188, 222);
+  width: 30%;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+#right-box input {
+  height: 2rem;
+}
+
+.playlistbtn {
+  border: none;
+  padding: 0.5rem;
+  background-color: rgb(135, 28, 228);
+}
+.innerBox {
+  display: flex;
+  gap: 10px;
+}
+
+#toggle {
+  right: 1rem;
+  top: 5px;
+  width: 10%;
+  height: 40px;
+  text-align: right;
+  padding-right: 15px;
+  background-color: lightgray;
+  border-radius: 25px;
+  display: flex;
+  margin-right: 10px;
+  flex-direction: row;
+  float: right;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#toggle .toggle-active {
+  border-width: 1;
+
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: white;
+}
+#toggle .toggle-active p {
+  text-align: right;
+}
+
+.album-wrapper {
+  width: 300px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.info-bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 8px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.song-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.author-name {
+  font-size: 14px;
+  margin: 2px 0 0;
+}
+
+.music-card audio {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+#left-Box,
+#music-card-box,
+#right-box {
+  /* background-color: #ffffff; */
+  color: #000000;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Theme */
+.dark-mode #left-Box,
+.dark-mode #music-card-box,
+.dark-mode #right-box {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
