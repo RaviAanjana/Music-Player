@@ -76,9 +76,9 @@ let contextList = filteredSongs; // list used for prev/next nav (filtered or sel
     if (toggleText) toggleText.textContent = isDark ? "Light" : "Dark";
     if (toggleActive)
       toggleActive.style.transform = isDark
-        ? "translateX(40px)"
+        ? "translateX(50px)"
         : "translateX(0)";
-    toggleBtn.style.backgroundColor = isDark ? "blue" : "";
+    toggleBtn.style.backgroundColor = isDark ? "rgba(102, 126, 234, 0.5)" : "";
   });
 })();
 
@@ -93,17 +93,7 @@ function renderSongs(list) {
   list.forEach((song, index) => {
     const div = document.createElement("div");
     div.className = "song-item";
-    div.textContent = song.songName;
-    div.style.margin = "10px";
-    div.style.backgroundColor = "rgba(19, 165, 238, 1)";
-    div.style.color = "white";
-    div.style.padding = "10px";
-    div.addEventListener("mouseenter", () => {
-      div.style.backgroundColor = "";
-    });
-    div.addEventListener("mouseleave", () => {
-      div.style.backgroundColor = "rgba(19, 165, 238, 1)";
-    });
+    div.textContent = song.songName.split("/").pop();
     div.addEventListener("click", () => {
       // pick song from this list; nav context becomes this list
       currentIndex = index;
@@ -118,22 +108,41 @@ function renderSongs(list) {
 }
 
 function displaySong(song, navList = filteredSongs) {
+  // Store current playback state
+  const currentAudio = musicCardBox.querySelector("audio");
+  let wasPlaying = false;
+  let currentTime = 0;
+  if (currentAudio) {
+    wasPlaying = !currentAudio.paused;
+    currentTime = currentAudio.currentTime;
+  }
+
   musicCardBox.innerHTML = `
-  <div class="music-card" style="width:60%; margin:20px auto; padding:1rem; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:1rem;">
-    <div class="album-wrapper" style="background-image:url('${song.Album}'); background-size:cover; background-repeat:no-repeat; background-position:center; width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; position:relative;">
-      <div class="info-bar" style="position:absolute; bottom:0; width:100%; background:rgba(0,0,0,0.6); color:white; padding:0.5rem; text-align:center;">
-        <p class="song-title" style="margin:0;">${song.songName}</p>
-        <p class="author-name" style="margin:0;">${song.authorName}</p>
+  <div class="music-card">
+    <div class="album-wrapper" style="background-image:url('${song.Album}');">
+      <div class="info-bar">
+        <p class="song-title">${song.songName.split("/").pop()}</p>
+        <p class="author-name">${song.authorName}</p>
       </div>
     </div>
-    <audio src="${song.songName}" controls style="width:100%;"></audio>
-    <div class="btnprevnext" style="display:flex; justify-content:center; gap:1rem; width:100%;">
+    <audio src="${song.songName}" controls></audio>
+    <div class="btnprevnext">
       <button class="prev">⏮️ Prev</button>
       <button class="next">⏭️ Next</button>
     </div>
-    <button class="add-to-playlist" style="margin:0 auto; padding:0.5rem 1rem;">➕ Add to Playlist</button>
+    <button class="add-to-playlist">➕ Add to Playlist</button>
   </div>
   `;
+
+  const audioEl = musicCardBox.querySelector("audio");
+  
+  // Restore playback state if it was playing
+  audioEl.addEventListener("loadedmetadata", () => {
+    if (wasPlaying) {
+      audioEl.currentTime = Math.min(currentTime, audioEl.duration || currentTime);
+      audioEl.play().catch(() => {});
+    }
+  });
 
   // navigation
   const nextBtn = musicCardBox.querySelector(".next");
@@ -176,46 +185,66 @@ function displaySong(song, navList = filteredSongs) {
     renderPlaylists();
     renderCurrentPlaylistArea();
   };
+
+  // Auto-play if it was playing before
+  if (wasPlaying) {
+    audioEl.play().catch(() => {});
+  }
 }
 
 function renderCurrentPlaylistArea() {
-  currentList.innerHTML = `<h2>Current PlayList</h2>`;
+  currentList.innerHTML = `<h3>Current Playlist</h3>`;
   if (!selectedPlaylistName) {
     const p = document.createElement("p");
-
+    p.textContent = "No playlist selected";
+    p.style.fontSize = "0.875rem";
+    p.style.color = "#666";
+    p.style.marginTop = "0.5rem";
     currentList.appendChild(p);
     return;
   }
 
-  const title = document.createElement("h3");
-  title.style.margin = "8px 0";
+  const title = document.createElement("p");
+  title.textContent = selectedPlaylistName;
+  title.style.margin = "0.5rem 0";
+  title.style.fontWeight = "600";
+  title.style.color = "#333";
   currentList.appendChild(title);
 
   const songs = playlists[selectedPlaylistName] || [];
   if (songs.length === 0) {
     const p = document.createElement("p");
-
+    p.textContent = "No songs in this playlist";
+    p.style.fontSize = "0.875rem";
+    p.style.color = "#666";
     currentList.appendChild(p);
     return;
   }
 
   const node = document.createElement("div");
-  node.style.marginTop = "6px";
+  node.style.marginTop = "0.5rem";
+  node.style.display = "flex";
+  node.style.flexDirection = "column";
+  node.style.gap = "0.375rem";
 
   node.innerHTML = songs
     .map(
-      (s, i) =>
-        `<p style="margin:5px; padding:5px; background-color: rgba(19,165,238,1);">${s.songName}</p>`
+      (s) =>
+        `<div style="padding:0.5rem; background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-radius:8px; font-size:0.8125rem; color:#333;">${s.songName.split("/").pop()}</div>`
     )
     .join("");
   currentList.appendChild(node);
 }
 
 function renderPlaylists() {
-  allPlaylistContainer.innerHTML = `<h2>All PlayLists</h2>`;
+  allPlaylistContainer.innerHTML = `<h3>All Playlists</h3>`;
   const names = Object.keys(playlists);
   if (names.length === 0) {
     const p = document.createElement("p");
+    p.textContent = "No playlists created yet";
+    p.style.fontSize = "0.875rem";
+    p.style.color = "#666";
+    p.style.marginTop = "0.5rem";
     allPlaylistContainer.appendChild(p);
     return;
   }
@@ -223,15 +252,6 @@ function renderPlaylists() {
   names.forEach((name) => {
     const row = document.createElement("div");
     row.className = "playlist-row";
-    row.style.cursor = "pointer";
-    row.style.padding = "8px";
-    row.style.borderBottom = "1px solid #ddd";
-    row.style.display = "flex";
-    row.style.justifyContent = "space-between";
-    row.style.alignItems = "center";
-    row.style.padding = "5px";
-    row.style.margin = "5px";
-    row.style.backgroundColor = "rgba(19, 165, 238, 1)";
 
     const title = document.createElement("div");
     title.textContent = name;
@@ -239,8 +259,8 @@ function renderPlaylists() {
 
     const meta = document.createElement("div");
     meta.style.fontSize = "12px";
-    meta.style.color = "#555";
-    meta.textContent = `${playlists[name].length} songs`;
+    meta.style.opacity = "0.7";
+    meta.textContent = `${playlists[name].length} song${playlists[name].length !== 1 ? "s" : ""}`;
 
     row.appendChild(title);
     row.appendChild(meta);
